@@ -1,0 +1,351 @@
+{
+  "best_config": {
+    "brief": "AI产品路演",
+    "scenario": "product",
+    "theme": "deep_ocean",
+    "family": "elegant",
+    "slides": [
+      {
+        "layout": "cover",
+        "data": {
+          "title": "AI产品路演",
+          "subtitle": "重新定义未来的智能产品",
+          "tagline": "用AI赋能每一个决策",
+          "date": "2026"
+        }
+      },
+      {
+        "layout": "problem",
+        "data": {
+          "title": "行业痛点",
+          "description": "传统方案效率低下，成本高昂，用户体验差，市场亟需颠覆性创新。",
+          "stats": [
+            {
+              "value": "78%",
+              "label": "企业面临效率瓶颈"
+            },
+            {
+              "value": "¥3.2T",
+              "label": "市场规模待释放"
+            },
+            {
+              "value": "65%",
+              "label": "用户不满意现状"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "solution",
+        "data": {
+          "title": "我们的解决方案",
+          "subtitle": "三大核心能力，一站式解决",
+          "features": [
+            {
+              "icon": "🤖",
+              "title": "AI智能引擎",
+              "desc": "基于大模型的智能决策系统，自动化处理复杂任务"
+            },
+            {
+              "icon": "⚡",
+              "title": "极速部署",
+              "desc": "开箱即用，5分钟完成部署，零代码接入"
+            },
+            {
+              "icon": "🔗",
+              "title": "生态集成",
+              "desc": "无缝对接主流平台，开放API支持二次开发"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "quote",
+        "data": {
+          "quote": "好的产品自己会说话。",
+          "author": "产品哲学",
+          "source": "",
+          "dark": true
+        }
+      },
+      {
+        "layout": "data",
+        "data": {
+          "title": "核心数据",
+          "subtitle": "上线6个月成绩单",
+          "metrics": [
+            {
+              "value": "10M+",
+              "label": "累计用户",
+              "change": "+150%"
+            },
+            {
+              "value": "99.9%",
+              "label": "系统可用性",
+              "change": "+0.3%"
+            },
+            {
+              "value": "¥2.8亿",
+              "label": "节省成本",
+              "change": "+280%"
+            },
+            {
+              "value": "4.9/5",
+              "label": "用户评分",
+              "change": "+0.4"
+            }
+          ],
+          "description": "数据截至2026年Q1，基于全量用户统计"
+        }
+      },
+      {
+        "template": "2col",
+        "regions": {
+          "left": {
+            "component": "stat_cards",
+            "data": {
+              "stats": [
+                {
+                  "value": "78%",
+                  "label": "市场占有率"
+                },
+                {
+                  "value": "¥3.2T",
+                  "label": "市场规模"
+                },
+                {
+                  "value": "65%",
+                  "label": "增长率"
+                }
+              ]
+            }
+          },
+          "right": {
+            "component": "feature_cards",
+            "data": {
+              "features": [
+                {
+                  "icon": "🎯",
+                  "title": "精准定位",
+                  "desc": "数据驱动的精准分析策略"
+                },
+                {
+                  "icon": "⚡",
+                  "title": "高效执行",
+                  "desc": "系统化方法论快速落地"
+                },
+                {
+                  "icon": "📊",
+                  "title": "效果可量化",
+                  "desc": "全程数据追踪ROI清晰"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "comparison",
+        "data": {
+          "title": "竞争优势",
+          "headers": [
+            "能力",
+            "传统方案",
+            "我们",
+            "竞品A"
+          ],
+          "rows": [
+            [
+              "AI智能",
+              [
+                false,
+                true,
+                false
+              ]
+            ],
+            [
+              "实时响应",
+              [
+                false,
+                true,
+                true
+              ]
+            ],
+            [
+              "零代码部署",
+              [
+                false,
+                true,
+                false
+              ]
+            ],
+            [
+              "开放生态",
+              [
+                false,
+                true,
+                true
+              ]
+            ],
+            [
+              "性价比",
+              [
+                false,
+                true,
+                false
+              ]
+            ]
+          ],
+          "highlight_col": 2
+        }
+      },
+      {
+        "layout": "team",
+        "data": {
+          "title": "核心团队",
+          "members": [
+            {
+              "name": "张明",
+              "role": "CEO",
+              "bio": "前Google高级工程师，15年AI经验",
+              "color": "#00D4AA"
+            },
+            {
+              "name": "李薇",
+              "role": "CTO",
+              "bio": "MIT博士，前OpenAI研究员",
+              "color": "#FF6B35"
+            },
+            {
+              "name": "王磊",
+              "role": "COO",
+              "bio": "连续创业者，曾成功退出2家公司",
+              "color": "#C4A35A"
+            },
+            {
+              "name": "陈静",
+              "role": "CMO",
+              "bio": "前字节跳动营销总监，增长专家",
+              "color": "#FF3366"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "timeline",
+        "data": {
+          "title": "发展路线图",
+          "milestones": [
+            {
+              "date": "2025 Q2",
+              "title": "产品上线",
+              "desc": "MVP发布，首批种子用户"
+            },
+            {
+              "date": "2025 Q4",
+              "title": "A轮融资",
+              "desc": "完成A轮5000万融资"
+            },
+            {
+              "date": "2026 Q1",
+              "title": "用户破千万",
+              "desc": "用户突破1000万"
+            },
+            {
+              "date": "2026 Q3",
+              "title": "国际化",
+              "desc": "进军东南亚和北美市场"
+            },
+            {
+              "date": "2027 Q1",
+              "title": "IPO",
+              "desc": "计划科创板上市"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "end",
+        "data": {
+          "title": "感谢关注",
+          "subtitle": "让我们一起重新定义未来",
+          "contact": {
+            "email": "hello@example.com",
+            "web": "www.example.com"
+          }
+        }
+      }
+    ],
+    "version": 1
+  },
+  "best_score": 8.0,
+  "converged": true,
+  "total_rounds": 2,
+  "rules_version": 0,
+  "rule_mutations": [],
+  "log": [
+    {
+      "round": 1,
+      "score": 7.5,
+      "passed": false,
+      "severity": "minor",
+      "theme": "deep_ocean",
+      "slide_count": 9,
+      "layouts": [
+        "cover",
+        "problem",
+        "solution",
+        "data",
+        "composed:2col",
+        "comparison",
+        "team",
+        "timeline",
+        "end"
+      ],
+      "dimensions": {
+        "hierarchy": 8.5,
+        "readability": 8.7,
+        "consistency": 7.5,
+        "innovation": 6.5,
+        "scenario_fit": 6.5
+      },
+      "improvements": [
+        "文案可以更详细，增加具体数据或案例",
+        "页面较多时建议使用section布局划分段落"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "round": 2,
+      "score": 8.0,
+      "passed": true,
+      "severity": "passed",
+      "theme": "deep_ocean",
+      "slide_count": 10,
+      "layouts": [
+        "cover",
+        "problem",
+        "solution",
+        "quote",
+        "data",
+        "composed:2col",
+        "comparison",
+        "team",
+        "timeline",
+        "end"
+      ],
+      "dimensions": {
+        "hierarchy": 8.5,
+        "readability": 8.7,
+        "consistency": 10.0,
+        "innovation": 7.0,
+        "scenario_fit": 6.5
+      },
+      "improvements": [
+        "文案可以更详细，增加具体数据或案例",
+        "页面较多时建议使用section布局划分段落"
+      ],
+      "duration_ms": 0
+    }
+  ]
+}
