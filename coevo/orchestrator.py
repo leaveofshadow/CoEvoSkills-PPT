@@ -29,7 +29,7 @@ import random
 from typing import Dict, List, Any, Optional
 from dataclasses import dataclass, field
 
-from coevo.producer import ProducerAgent
+from coevo.producer import ProducerAgent, _slide_type
 from coevo.evaluator import EvaluatorAgent, EvaluatorFeedback
 from coevo.rules_engine import EvolvableRulesEngine, RuleMutation
 
@@ -102,7 +102,7 @@ class CoEvoOrchestrator:
 
             # Step 1.5: 记录规则使用效果
             self.rules.record_theme_usage(config.get("theme", ""), feedback.overall_score)
-            seq = [s.get("layout", "") for s in config.get("slides", [])]
+            seq = [_slide_type(s) for s in config.get("slides", [])]
             self.rules.record_sequence_usage(scenario, seq, feedback.overall_score)
 
             # Step 2: 记录本轮
@@ -113,7 +113,7 @@ class CoEvoOrchestrator:
                 severity=feedback.severity,
                 theme=config.get("theme", ""),
                 slide_count=len(config.get("slides", [])),
-                layout_types=[s.get("layout", "") for s in config.get("slides", [])],
+                layout_types=[_slide_type(s) for s in config.get("slides", [])],
                 dimensions=copy.deepcopy(feedback.dimensions),
                 improvements=feedback.suggestions[:3],
             )
@@ -270,6 +270,16 @@ class CoEvoOrchestrator:
         )
 
         for slide_def in config.get("slides", []):
+            # 组合格式: {"template": "...", "regions": {...}}
+            if "template" in slide_def:
+                gen.add_composed(
+                    template=slide_def["template"],
+                    regions=slide_def.get("regions"),
+                    style=slide_def.get("style"),
+                )
+                continue
+
+            # 传统格式: {"layout": "...", "data": {...}}
             layout = slide_def.get("layout", "")
             data = slide_def.get("data", {})
 
@@ -295,6 +305,16 @@ class CoEvoOrchestrator:
                 gen.add_chart(**data)
             elif layout == "image_hero":
                 gen.add_image_hero(**data)
+            elif layout == "process":
+                gen.add_process(**data)
+            elif layout == "funnel":
+                gen.add_funnel(**data)
+            elif layout == "cycle":
+                gen.add_cycle(**data)
+            elif layout == "pyramid":
+                gen.add_pyramid(**data)
+            elif layout == "matrix":
+                gen.add_matrix(**data)
             elif layout == "end":
                 gen.add_end(**data)
 

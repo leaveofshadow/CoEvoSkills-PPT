@@ -34,6 +34,7 @@ class DesignSkill:
     recommended_themes: List[str] = field(default_factory=lambda: ["deep_ocean"])
     recommended_families: List[str] = field(default_factory=lambda: ["elegant"])
     slides: List[Dict[str, Any]] = field(default_factory=list)
+    composed_slides: List[Dict[str, Any]] = field(default_factory=list)  # 组合格式可选
     score_history: List[float] = field(default_factory=list)
     _version: int = 0
 
@@ -66,6 +67,7 @@ def create_product_skill(brief: str = "AI产品路演", variant: int = 0) -> Des
         scenario="product",
         description="产品路演：展示问题、解决方案、数据、竞品对比、团队和路线图",
         recommended_themes=["deep_ocean", "sunset", "minimal"],
+        composed_slides=_scenario_composed_slides("product"),
         slides=[
             {"layout": "cover", "data": {
                 "title": brief,
@@ -149,6 +151,7 @@ def create_business_skill(brief: str = "商务汇报", variant: int = 0) -> Desi
         scenario="business",
         description="商务汇报：业绩总结、数据分析、团队展示、未来规划",
         recommended_themes=["corporate", "deep_ocean", "forest"],
+        composed_slides=_scenario_composed_slides("business"),
         slides=[
             {"layout": "cover", "data": {
                 "title": brief,
@@ -219,6 +222,7 @@ def create_academic_skill(brief: str = "论文答辩", variant: int = 0) -> Desi
         scenario="academic",
         description="论文答辩：研究背景、方法、实验、结论",
         recommended_themes=["deep_ocean", "minimal", "forest"],
+        composed_slides=_scenario_composed_slides("academic"),
         slides=[
             {"layout": "cover", "data": {
                 "title": brief,
@@ -291,6 +295,7 @@ def create_work_report_skill(brief: str = "述职报告", variant: int = 0) -> D
         scenario="work_report",
         description="述职报告：工作回顾、业绩数据、能力展示、未来计划",
         recommended_themes=["corporate", "deep_ocean", "minimal"],
+        composed_slides=_scenario_composed_slides("work_report"),
         slides=[
             {"layout": "cover", "data": {
                 "title": brief,
@@ -475,6 +480,7 @@ def create_company_skill(brief: str = "公司介绍", variant: int = 0) -> Desig
         scenario="company",
         description="公司介绍：企业概况、核心业务、团队实力、发展规划",
         recommended_themes=["deep_ocean", "corporate", "sunset"],
+        composed_slides=_scenario_composed_slides("company"),
         slides=copy.deepcopy(chosen),
     )
 
@@ -600,6 +606,7 @@ def create_marketing_skill(brief: str = "营销策划", variant: int = 0) -> Des
         scenario="marketing",
         description="营销策划：市场分析、策略方案、执行计划、预期效果",
         recommended_themes=["sunset", "deep_ocean", "minimal"],
+        composed_slides=_scenario_composed_slides("marketing"),
         slides=copy.deepcopy(chosen),
     )
 
@@ -720,6 +727,7 @@ def create_personal_skill(brief: str = "个人简历", variant: int = 0) -> Desi
         scenario="personal",
         description="个人简历/自我介绍：个人信息、核心能力、经历展示",
         recommended_themes=["minimal", "deep_ocean", "forest"],
+        composed_slides=_scenario_composed_slides("personal"),
         slides=copy.deepcopy(chosen),
     )
 
@@ -845,6 +853,7 @@ def create_training_skill(brief: str = "培训课件", variant: int = 0) -> Desi
         scenario="training",
         description="培训课件：课程概述、核心知识、实践案例、总结回顾",
         recommended_themes=["forest", "deep_ocean", "corporate"],
+        composed_slides=_scenario_composed_slides("training"),
         slides=copy.deepcopy(chosen),
     )
 
@@ -856,6 +865,7 @@ def create_tech_skill(brief: str = "技术分享", variant: int = 0) -> DesignSk
         scenario="tech",
         description="技术分享：技术背景、架构设计、性能数据、未来展望",
         recommended_themes=["minimal", "deep_ocean", "sunset"],
+        composed_slides=_scenario_composed_slides("tech"),
         slides=[
             {"layout": "cover", "data": {
                 "title": brief,
@@ -1063,8 +1073,246 @@ def create_summary_skill(brief: str = "年终总结", variant: int = 0) -> Desig
         scenario="summary",
         description="年终总结：全年回顾、亮点成绩、经验教训、新年展望",
         recommended_themes=["sunset", "corporate", "deep_ocean"],
+        composed_slides=_scenario_composed_slides("summary"),
         slides=copy.deepcopy(chosen),
     )
+
+
+# ============================================================
+# 组合格式模板 — 每场景 1-2 个 composed slide
+# ============================================================
+
+def _scenario_composed_slides(scenario: str) -> List[Dict[str, Any]]:
+    """为场景生成 composed slide 模板列表"""
+    slides = {
+        "business": [
+            {"template": "dashboard_4", "regions": {
+                "tl": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "¥1.28亿", "label": "营收", "change": "+32%"},
+                ]}},
+                "tr": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "3,200万", "label": "活跃用户", "change": "+45%"},
+                ]}},
+                "bl": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "92%", "label": "续约率"},
+                ]}},
+                "br": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "NPS 78", "label": "满意度"},
+                ]}},
+            }},
+            {"template": "sidebar", "regions": {
+                "main": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "¥5亿", "label": "年度营收", "change": "+45%"},
+                    {"value": "300+", "label": "企业客户", "change": "+80%"},
+                ]}},
+                "sidebar": {"component": "description_block", "data": {
+                    "title": "关键洞察",
+                    "description": "核心业务指标全面达成，同比增速超出行业平均水平2倍",
+                }},
+            }},
+        ],
+        "product": [
+            {"template": "2col", "regions": {
+                "left": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "78%", "label": "市场占有率"},
+                    {"value": "¥3.2T", "label": "市场规模"},
+                    {"value": "65%", "label": "增长率"},
+                ]}},
+                "right": {"component": "feature_cards", "data": {"features": [
+                    {"icon": "🎯", "title": "精准定位", "desc": "数据驱动的精准分析策略"},
+                    {"icon": "⚡", "title": "高效执行", "desc": "系统化方法论快速落地"},
+                    {"icon": "📊", "title": "效果可量化", "desc": "全程数据追踪ROI清晰"},
+                ]}},
+            }},
+            {"template": "2col", "regions": {
+                "left": {"component": "comparison_table", "data": {
+                    "title": "竞争优势",
+                    "headers": ["维度", "传统", "我们", "竞品"],
+                    "rows": [
+                        ["AI智能", [False, True, False]],
+                        ["实时响应", [False, True, True]],
+                        ["零代码", [False, True, False]],
+                    ],
+                    "highlight_col": 2,
+                }},
+                "right": {"component": "insight_cards", "data": {"insights": [
+                    {"title": "核心优势", "text": "在AI和易用性维度全面领先"},
+                    {"title": "壁垒", "text": "技术护城河深厚，竞品难以复制"},
+                ]}},
+            }},
+        ],
+        "summary": [
+            {"template": "dashboard_4", "regions": {
+                "tl": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "¥5亿", "label": "年度营收", "change": "+45%"},
+                ]}},
+                "tr": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "5000万", "label": "累计用户", "change": "+120%"},
+                ]}},
+                "bl": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "300+", "label": "企业客户", "change": "+80%"},
+                ]}},
+                "br": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "98%", "label": "客户满意度", "change": "+8%"},
+                ]}},
+            }},
+            {"template": "hero_grid", "regions": {
+                "hero": {"component": "timeline_bar", "data": {
+                    "title": "年度关键里程碑",
+                    "milestones": [
+                        {"date": "Q1", "title": "产品升级", "desc": "3.0版本发布"},
+                        {"date": "Q2", "title": "市场拓展", "desc": "海外市场突破"},
+                        {"date": "Q3", "title": "生态建设", "desc": "开放平台上线"},
+                        {"date": "Q4", "title": "资本运作", "desc": "启动IPO进程"},
+                    ],
+                }},
+                "col0": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "¥5亿", "label": "营收", "change": "+45%"},
+                ]}},
+                "col1": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "120%", "label": "目标完成", "change": "+20%"},
+                ]}},
+                "col2": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "A+", "label": "团队评级", "change": "↑2级"},
+                ]}},
+            }},
+        ],
+        "company": [
+            {"template": "hero_grid", "regions": {
+                "hero": {"component": "title_block", "data": {
+                    "title": "企业规模", "subtitle": "稳健增长的行业领先者",
+                }},
+                "col0": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "5000+", "label": "企业客户", "change": "+800"},
+                ]}},
+                "col1": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "2000+", "label": "员工", "change": "+300"},
+                ]}},
+                "col2": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "¥50亿", "label": "年营收", "change": "+35%"},
+                ]}},
+            }},
+            {"template": "dashboard_4", "regions": {
+                "tl": {"component": "feature_cards", "data": {"features": [
+                    {"icon": "☁️", "title": "云计算", "desc": "企业级基础设施"},
+                    {"icon": "🤖", "title": "AI方案", "desc": "行业定制化应用"},
+                ]}},
+                "tr": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "99.99%", "label": "可用性"},
+                    {"value": "200+", "label": "技术专利"},
+                ]}},
+                "bl": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "5000+", "label": "服务客户", "change": "+800"},
+                ]}},
+                "br": {"component": "insight_cards", "data": {"insights": [
+                    {"title": "行业地位", "text": "连续5年市场份额前三"},
+                ]}},
+            }},
+        ],
+        "tech": [
+            {"template": "2col", "regions": {
+                "left": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "45s", "label": "生成时间", "change": "-80%"},
+                    {"value": "92%", "label": "质量评分", "change": "+40%"},
+                ]}},
+                "right": {"component": "feature_cards", "data": {"features": [
+                    {"icon": "🧬", "title": "协同进化", "desc": "Producer-Evaluator对抗式进化"},
+                    {"icon": "📐", "title": "设计系统", "desc": "黄金比例+瑞士排版体系"},
+                    {"icon": "🤖", "title": "LLM集成", "desc": "支持多种大模型引擎"},
+                ]}},
+            }},
+            {"template": "sidebar", "regions": {
+                "main": {"component": "process_flow", "data": {
+                    "title": "技术流程",
+                    "steps": [
+                        {"num": "01", "title": "需求分析", "desc": "理解业务痛点"},
+                        {"num": "02", "title": "方案设计", "desc": "架构评审与选型"},
+                        {"num": "03", "title": "快速开发", "desc": "敏捷迭代交付"},
+                        {"num": "04", "title": "上线运营", "desc": "监控与持续优化"},
+                    ],
+                }},
+                "sidebar": {"component": "description_block", "data": {
+                    "title": "技术优势",
+                    "description": "基于微服务架构和云原生技术栈，支持百万级并发",
+                }},
+            }},
+        ],
+        "academic": [
+            {"template": "2col", "regions": {
+                "left": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "92.3%", "label": "准确率", "change": "+23%"},
+                    {"value": "45s", "label": "处理时间", "change": "-68%"},
+                ]}},
+                "right": {"component": "feature_cards", "data": {"features": [
+                    {"icon": "🧬", "title": "方法创新", "desc": "提出协同进化框架"},
+                    {"icon": "📊", "title": "实验充分", "desc": "5组对比+消融实验"},
+                    {"icon": "🎯", "title": "场景适配", "desc": "10种场景验证"},
+                ]}},
+            }},
+        ],
+        "work_report": [
+            {"template": "dashboard_4", "regions": {
+                "tl": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "12", "label": "完成项目", "change": "+4"},
+                ]}},
+                "tr": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "¥800万", "label": "节省成本", "change": "+200%"},
+                ]}},
+                "bl": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "A+", "label": "绩效评级"},
+                ]}},
+                "br": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "99.95%", "label": "系统稳定性"},
+                ]}},
+            }},
+        ],
+        "marketing": [
+            {"template": "hero_grid", "regions": {
+                "hero": {"component": "title_block", "data": {
+                    "title": "营销效果预测", "subtitle": "基于行业标杆的保守估计",
+                }},
+                "col0": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "5000万", "label": "曝光量", "change": "+200%"},
+                ]}},
+                "col1": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "2.5x", "label": "ROI", "change": "+80%"},
+                ]}},
+                "col2": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "45%", "label": "认知度", "change": "+20%"},
+                ]}},
+            }},
+        ],
+        "personal": [
+            {"template": "2col", "regions": {
+                "left": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "5年", "label": "工作经验", "change": "+2年"},
+                    {"value": "8个", "label": "成功案例", "change": "+3个"},
+                ]}},
+                "right": {"component": "feature_cards", "data": {"features": [
+                    {"icon": "📋", "title": "产品规划", "desc": "从0到1产品方法论"},
+                    {"icon": "📊", "title": "数据驱动", "desc": "深度数据分析能力"},
+                    {"icon": "🤝", "title": "跨团队协作", "desc": "高效推动复杂项目"},
+                ]}},
+            }},
+        ],
+        "training": [
+            {"template": "sidebar", "regions": {
+                "main": {"component": "process_flow", "data": {
+                    "title": "学习方法",
+                    "steps": [
+                        {"num": "01", "title": "倾听", "desc": "积极倾听理解需求"},
+                        {"num": "02", "title": "表达", "desc": "结构化清晰表达"},
+                        {"num": "03", "title": "反馈", "desc": "及时确认双向理解"},
+                    ],
+                }},
+                "sidebar": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "90%", "label": "学员满意度"},
+                    {"value": "3x", "label": "效率提升"},
+                ]}},
+            }},
+        ],
+    }
+    return slides.get(scenario, [])
 
 
 # ============================================================

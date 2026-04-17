@@ -11,6 +11,8 @@ from layouts import (
     DataLayout, EndLayout, TeamLayout, TimelineLayout,
     ComparisonLayout, QuoteLayout, SectionLayout,
     ChartLayout, ImageHeroLayout,
+    ProcessLayout, FunnelLayout, CycleLayout,
+    PyramidLayout, MatrixLayout,
 )
 
 
@@ -238,6 +240,90 @@ class PitchDeckGenerator:
             title=title, subtitle=subtitle,
             contact=contact or {},
         )
+        return self
+
+    def add_process(self, title="工作流程", steps=None):
+        slide = self._slide()
+        ProcessLayout(slide, self.ds, family=self.family).render(
+            title=title, steps=steps or [],
+        )
+        return self
+
+    def add_funnel(self, title="转化漏斗", stages=None):
+        slide = self._slide()
+        FunnelLayout(slide, self.ds, family=self.family).render(
+            title=title, stages=stages or [],
+        )
+        return self
+
+    def add_cycle(self, title="飞轮效应", center="", items=None):
+        slide = self._slide()
+        CycleLayout(slide, self.ds, family=self.family).render(
+            title=title, center=center, items=items or [],
+        )
+        return self
+
+    def add_pyramid(self, title="能力层级", levels=None):
+        slide = self._slide()
+        PyramidLayout(slide, self.ds, family=self.family).render(
+            title=title, levels=levels or [],
+        )
+        return self
+
+    def add_matrix(self, title="优先级矩阵", x_axis="", y_axis="", cells=None):
+        slide = self._slide()
+        MatrixLayout(slide, self.ds, family=self.family).render(
+            title=title, x_axis=x_axis, y_axis=y_axis, cells=cells or [],
+        )
+        return self
+
+    # ================================================================
+    # 组合 API (PageTemplate × Component × Style)
+    # ================================================================
+
+    def add_composed(self, template="full", regions=None, style=None):
+        """
+        用 PageTemplate + Component + Style 组合渲染一页。
+
+        Args:
+            template: PageTemplate 名称 ("full", "2col", "sidebar", "hero_grid", "dashboard_4")
+            regions: {区域名: {"component": "组件名", "style": {...}, "data": {...}}}
+            style: 页面级 StyleOverride dict (可选)
+
+        Returns:
+            self (支持链式调用)
+
+        示例:
+            gen.add_composed(
+                template="2col",
+                regions={
+                    "left": {"component": "metric_cards", "data": {"metrics": [...]}},
+                    "right": {"component": "stat_cards", "data": {"stats": [...]}}
+                }
+            )
+        """
+        import components  # 触发组件注册
+        from page_templates import get_template
+        from composition import CompositionEngine, StyleOverride
+
+        slide = self._slide()
+
+        # 设置页面背景
+        if style and style.get("bg_color"):
+            from render_helpers import set_bg
+            set_bg(slide, style["bg_color"])
+
+        # FamilyRenderer
+        fr = None
+        if self.family:
+            from template_families import get_family
+            from layout_renderers import FamilyRenderer
+            fam = get_family(self.family) if isinstance(self.family, str) else self.family
+            fr = FamilyRenderer(slide, self.ds, fam)
+
+        tmpl = get_template(template)
+        engine = CompositionEngine()
+        engine.render(slide, self.ds, fr, tmpl, regions or {})
         return self
 
     # ================================================================

@@ -236,13 +236,14 @@ class TemplateGenerator:
 # ============================================================
 
 class AIGenerator:
-    """AI驱动的内容生成器"""
+    """AI驱动的内容生成器 — 支持 Anthropic / OpenAI / ZhiPu (BigModel)"""
 
     def __init__(self, provider: str = "anthropic", api_key: str = None,
-                 model: str = None):
+                 model: str = None, base_url: str = None):
         self.provider = provider
         self.api_key = api_key
         self.model = model
+        self.base_url = base_url
 
     def generate_pitch(self, topic: str, industry: str = "",
                        stage: str = "seed") -> dict:
@@ -251,44 +252,74 @@ class AIGenerator:
             user_msg += f"所属行业：{industry}\n"
         user_msg += f"融资阶段：{stage}\n"
 
-        if self.provider == "anthropic":
-            return self._call_anthropic(user_msg)
+        return self._call_llm_with_system(PITCH_PROMPT, user_msg)
+
+    def _call_llm(self, prompt: str) -> str:
+        """通用LLM调用 — 返回原始文本"""
+        if self.provider in ("anthropic", "zhipu"):
+            return self._call_anthropic_raw(prompt)
         elif self.provider == "openai":
-            return self._call_openai(user_msg)
+            return self._call_openai_raw(prompt)
         else:
             raise ValueError(f"Unknown provider: {self.provider}")
 
-    def _call_anthropic(self, user_msg: str) -> dict:
-        import anthropic
-        api_key = self.api_key or self._env_key("ANTHROPIC_API_KEY")
-        client = anthropic.Anthropic(api_key=api_key)
-        model = self.model or "claude-sonnet-4-20250514"
-
-        response = client.messages.create(
-            model=model,
-            max_tokens=4096,
-            system=PITCH_PROMPT,
-            messages=[{"role": "user", "content": user_msg}],
-        )
-        text = response.content[0].text
+    def _call_llm_with_system(self, system: str, user_msg: str) -> dict:
+        """带system prompt的LLM调用 — 返回解析后的JSON"""
+        if self.provider in ("anthropic", "zhipu"):
+            text = self._call_anthropic_raw(user_msg, system=system)
+        elif self.provider == "openai":
+            text = self._call_openai_raw(user_msg, system=system)
+        else:
+            raise ValueError(f"Unknown provider: {self.provider}")
         return self._parse_json(text)
 
-    def _call_openai(self, user_msg: str) -> dict:
+    def _get_anthropic_client(self):
+        """创建 Anthropic 兼容客户端 (支持 ZhiPu)"""
+        import anthropic
+        api_key = self.api_key or self._env_key("ANTHROPIC_API_KEY")
+        kwargs = {"api_key": api_key}
+        if self.base_url:
+            kwargs["base_url"] = self.base_url
+        return anthropic.Anthropic(**kwargs)
+
+    def _get_anthropic_model(self) -> str:
+        if self.model:
+            return self.model
+        if self.provider == "zhipu":
+            return "glm-5.1"
+        return "claude-sonnet-4-20250514"
+
+    def _call_anthropic_raw(self, user_msg: str, system: str = "") -> str:
+        """Anthropic API 原始调用"""
+        client = self._get_anthropic_client()
+        model = self._get_anthropic_model()
+        kwargs = {
+            "model": model,
+            "max_tokens": 4096,
+            "messages": [{"role": "user", "content": user_msg}],
+        }
+        if system:
+            kwargs["system"] = system
+        response = client.messages.create(**kwargs)
+        return response.content[0].text
+
+    def _call_openai_raw(self, user_msg: str, system: str = "") -> str:
+        """OpenAI API 原始调用"""
         from openai import OpenAI
         api_key = self.api_key or self._env_key("OPENAI_API_KEY")
         client = OpenAI(api_key=api_key)
         model = self.model or "gpt-4o"
-
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": user_msg})
         response = client.chat.completions.create(
             model=model,
-            response_format={"type": "json_object"},
-            messages=[
-                {"role": "system", "content": PITCH_PROMPT},
-                {"role": "user", "content": user_msg},
-            ],
+            messages=messages,
         )
-        text = response.choices[0].message.content
-        return self._parse_json(text)
+        return response.choices[0].message.content
+
+    @staticmethod
 
     @staticmethod
     def _env_key(name: str) -> str:
@@ -317,15 +348,23 @@ class AIGenerator:
 # ============================================================
 
 def create_generator(provider: str = "template", api_key: str = None,
-                     model: str = None):
+                     model: str = None, base_url: str = None):
     """
     创建内容生成器
 
-    provider: "template" (默认) | "anthropic" | "openai"
-    api_key: API密钥（template模式不需要）
-    model: 模型名称（可选）
+    provider: "template" (默认) | "anthropic" | "openai" | "zhipu"
+    api_key: API密钥
+    model: 模型名称
+    base_url: 自定义API地址
     """
     if provider == "template":
         return TemplateGenerator()
+    elif provider == "zhipu":
+        return AIGenerator(
+            provider="zhipu",
+            api_key=api_key,
+            model=model or "glm-5.1",
+            base_url=base_url or "https://open.bigmodel.cn/api/anthropic",
+        )
     else:
-        return AIGenerator(provider=provider, api_key=api_key, model=model)
+        return AIGenerator(provider=provider, api_key=api_key, model=model, base_url=base_url)

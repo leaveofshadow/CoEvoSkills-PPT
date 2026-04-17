@@ -23,6 +23,18 @@ from typing import Dict, List, Any, Optional
 ALL_THEMES = ["deep_ocean", "sunset", "forest", "corporate", "minimal"]
 ALL_FAMILIES = ["elegant", "geometric", "bold", "minimalist", "tech"]
 
+
+def _slide_type(slide: dict) -> str:
+    """统一获取 slide 类型标识"""
+    if "template" in slide:
+        return f"composed:{slide['template']}"
+    return slide.get("layout", "")
+
+
+def _is_composed(slide: dict) -> bool:
+    """判断是否为组合格式 slide"""
+    return "template" in slide
+
 # 布局→场景适用性映射
 LAYOUT_FIT = {
     "cover":      {"product": 1.0, "business": 1.0, "academic": 1.0, "work_report": 1.0,
@@ -61,6 +73,29 @@ LAYOUT_FIT = {
     "end":        {"product": 1.0, "business": 1.0, "academic": 1.0, "work_report": 1.0,
                    "company": 1.0, "marketing": 1.0, "personal": 1.0, "training": 1.0,
                    "tech": 1.0, "summary": 1.0},
+    # 逻辑图布局
+    "process":    {"product": 0.9, "business": 0.8, "academic": 0.5, "work_report": 0.7,
+                   "company": 0.5, "marketing": 0.6, "personal": 0.3, "training": 0.9,
+                   "tech": 0.7, "summary": 0.5},
+    "funnel":     {"product": 0.7, "business": 0.5, "academic": 0.2, "work_report": 0.3,
+                   "company": 0.3, "marketing": 1.0, "personal": 0.1, "training": 0.3,
+                   "tech": 0.3, "summary": 0.4},
+    "cycle":      {"product": 0.6, "business": 0.7, "academic": 0.4, "work_report": 0.5,
+                   "company": 0.5, "marketing": 0.6, "personal": 0.3, "training": 0.7,
+                   "tech": 0.5, "summary": 0.5},
+    "pyramid":    {"product": 0.5, "business": 0.6, "academic": 0.6, "work_report": 0.5,
+                   "company": 0.5, "marketing": 0.3, "personal": 0.3, "training": 0.6,
+                   "tech": 0.9, "summary": 0.4},
+    "matrix":     {"product": 0.6, "business": 0.7, "academic": 0.3, "work_report": 0.5,
+                   "company": 0.4, "marketing": 0.5, "personal": 0.2, "training": 0.4,
+                   "tech": 0.6, "summary": 0.5},
+    # 组合格式布局 (Composition API)
+    "dashboard":  {"product": 0.7, "business": 0.9, "academic": 0.3, "work_report": 0.8,
+                   "company": 0.7, "marketing": 0.6, "personal": 0.2, "training": 0.5,
+                   "tech": 0.6, "summary": 0.8},
+    "split_data": {"product": 0.7, "business": 0.7, "academic": 0.5, "work_report": 0.6,
+                   "company": 0.6, "marketing": 0.7, "personal": 0.3, "training": 0.4,
+                   "tech": 0.8, "summary": 0.6},
 }
 
 # 场景专属引用语库
@@ -142,6 +177,16 @@ class ProducerAgent:
             "slides": copy.deepcopy(skill.slides),
             "version": 0,
         }
+
+        # 如果 skill 有 composed_slides，随机选一个插入
+        if skill.composed_slides:
+            chosen_composed = random.choice(skill.composed_slides)
+            slides = config["slides"]
+            # 插入到中间位置 (cover 后、end 前)
+            insert_pos = max(1, len(slides) // 2)
+            if slides and slides[-1].get("layout") == "end":
+                insert_pos = min(insert_pos, len(slides) - 1)
+            slides.insert(insert_pos, copy.deepcopy(chosen_composed))
         self._version = 0
         self.context = []
         return config
@@ -207,6 +252,9 @@ class ProducerAgent:
 
             if dim_name == "innovation" and "innovation" not in applied_strategies:
                 self._strategy_boost_innovation(config)
+                # 如果已有 composed slide，尝试组件变异提升创新性
+                if any(_is_composed(s) for s in config["slides"]):
+                    self._strategy_evolve_composed(config, focus="component")
                 applied_strategies.add("innovation")
 
             elif dim_name == "readability" and "readability" not in applied_strategies:
@@ -223,6 +271,8 @@ class ProducerAgent:
 
             elif dim_name == "scenario_fit" and "scenario_fit" not in applied_strategies:
                 self._strategy_boost_scenario_fit(config)
+                # 如果有 composed slide，尝试进化它以提升适配度
+                self._strategy_evolve_composed(config, focus="auto")
                 applied_strategies.add("scenario_fit")
 
         # 如果所有维度都 >= 6 但未通过，尝试通用改进
@@ -244,6 +294,12 @@ class ProducerAgent:
         # 从建议中应用改进
         if suggestions:
             self._apply_suggestions(config, suggestions, max_apply=2)
+
+        # 组合格式独立进化: 如果有 composed slide 且 scenario_fit < 8，尝试优化
+        if any(_is_composed(s) for s in config["slides"]):
+            fit_score = dimensions.get("scenario_fit", 10)
+            if fit_score < 8:
+                self._strategy_evolve_composed(config, focus="auto")
 
         return config
 
@@ -301,6 +357,20 @@ class ProducerAgent:
                     data["subtitle"] = self._generate_data_subtitle(config)
                 if not data.get("description"):
                     data["description"] = self._generate_data_description(config)
+
+        # 策略D: 如果没有 composed slide，随机插入一个
+        if not any(_is_composed(s) for s in slides):
+            patterns = ["dashboard_metrics", "split_stats_features",
+                        "sidebar_data_insight", "hero_with_highlights",
+                        "split_comparison", "sidebar_process",
+                        "hero_timeline", "dashboard_overview"]
+            chosen = random.choice(patterns)
+            composed = self._create_composed_slide(chosen, config)
+            # 插入到中间位置 (cover后、end前)
+            insert_pos = max(1, len(slides) // 2)
+            if slides and slides[-1].get("layout") == "end":
+                insert_pos = min(insert_pos, len(slides) - 1)
+            slides.insert(insert_pos, composed)
 
     def _strategy_boost_readability(self, config: Dict, minor: bool = False):
         """可读性提升策略 — 丰富内容"""
@@ -509,6 +579,289 @@ class ProducerAgent:
                     break
 
     # ────────────────────────────────────────────
+    # 组合格式进化策略
+    # ────────────────────────────────────────────
+
+    def _strategy_evolve_composed(self, config: Dict, focus: str = "auto"):
+        """
+        进化组合格式页面 — 替换 template/component/region 以提升适配度。
+
+        focus:
+          - "auto": 根据场景自动选择最优策略
+          - "template": 切换到更适配场景的 template
+          - "component": 替换不适配的 component
+          - "data": 丰富 composed slide 数据
+          - "region_swap": 交换 region 内容位置
+          - "explore": 尝试全新组件组合
+        """
+        from coevo.evaluator import COMPOSED_TEMPLATE_FIT, COMPOSED_COMPONENT_FIT
+
+        slides = config["slides"]
+        scenario = config.get("scenario", "product")
+        composed_indices = [i for i, s in enumerate(slides) if _is_composed(s)]
+
+        if not composed_indices:
+            return  # 无 composed slide，无需进化
+
+        # 找到适配度最低的 composed slide
+        best_idx = composed_indices[0]
+        best_fit = 0.0
+        for idx in composed_indices:
+            tmpl = slides[idx]["template"]
+            tmpl_fit = COMPOSED_TEMPLATE_FIT.get(tmpl, {}).get(scenario, 0.5)
+            if tmpl_fit < best_fit or best_fit == 0.0:
+                best_fit = tmpl_fit
+                best_idx = idx
+
+        target = slides[best_idx]
+        old_tmpl = target["template"]
+
+        if focus == "auto":
+            # 如果 template 适配度 < 0.7，优先换 template
+            if best_fit < 0.7:
+                focus = "template"
+            # 如果只有一个 composed slide，尝试探索新模式
+            elif len(composed_indices) < 2:
+                focus = "explore"
+            else:
+                focus = random.choice(["component", "region_swap"])
+
+        if focus == "template":
+            # 切换到最适配当前场景的 template
+            tmpl_scores = {}
+            for tmpl_name, fits in COMPOSED_TEMPLATE_FIT.items():
+                if tmpl_name != old_tmpl:
+                    tmpl_scores[tmpl_name] = fits.get(scenario, 0.5)
+            if tmpl_scores:
+                best_tmpl = max(tmpl_scores, key=tmpl_scores.get)
+                pattern_map = {
+                    "dashboard_4": "dashboard_metrics",
+                    "2col": "split_stats_features",
+                    "sidebar": "sidebar_process",
+                    "hero_grid": "hero_with_highlights",
+                    "full": "hero_with_highlights",
+                }
+                pattern = pattern_map.get(best_tmpl, "dashboard_metrics")
+                slides[best_idx] = self._create_composed_slide(pattern, config)
+
+        elif focus == "component":
+            # 替换不适配的 component
+            regions = target.get("regions", {})
+            swap_pairs = [
+                ("stat_cards", "metric_cards"),
+                ("metric_cards", "stat_cards"),
+                ("feature_cards", "insight_cards"),
+                ("insight_cards", "feature_cards"),
+                ("description_block", "insight_cards"),
+            ]
+            for rname, rcfg in regions.items():
+                comp = rcfg.get("component", "")
+                comp_fit = COMPOSED_COMPONENT_FIT.get(comp, {}).get(scenario, 0.0)
+                if comp_fit < 0.5:
+                    # 找一个更适配的替换
+                    for old_comp, new_comp in swap_pairs:
+                        if comp == old_comp:
+                            new_fit = COMPOSED_COMPONENT_FIT.get(new_comp, {}).get(scenario, 0.0)
+                            if new_fit > comp_fit:
+                                rcfg["component"] = new_comp
+                                break
+
+        elif focus == "region_swap":
+            # 交换两个 region 的内容位置（视觉刷新）
+            regions = target.get("regions", {})
+            rnames = list(regions.keys())
+            if len(rnames) >= 2:
+                i, j = random.sample(range(len(rnames)), 2)
+                regions[rnames[i]], regions[rnames[j]] = regions[rnames[j]], regions[rnames[i]]
+
+        elif focus == "explore":
+            # 探索全新模式：随机选一个不同于当前的 composed 模式
+            all_patterns = ["dashboard_metrics", "split_stats_features",
+                            "sidebar_data_insight", "hero_with_highlights",
+                            "split_comparison", "sidebar_process",
+                            "hero_timeline", "dashboard_overview"]
+            # 过滤掉当前 template 对应的默认模式
+            current_tmpl_pattern = {
+                "dashboard_4": "dashboard_metrics", "2col": "split_stats_features",
+                "sidebar": "sidebar_process", "hero_grid": "hero_with_highlights",
+            }
+            current_pattern = current_tmpl_pattern.get(old_tmpl, "")
+            candidates = [p for p in all_patterns if p != current_pattern]
+            new_pattern = random.choice(candidates)
+            slides[best_idx] = self._create_composed_slide(new_pattern, config)
+
+        elif focus == "data":
+            # 丰富 composed slide 中的数据
+            for rname, rcfg in target.get("regions", {}).items():
+                rdata = rcfg.get("data", {})
+                comp = rcfg.get("component", "")
+                if comp in ("metric_cards", "stat_cards") and len(rdata.get("metrics", rdata.get("stats", []))) < 3:
+                    items = rdata.get("metrics", rdata.get("stats", []))
+                    items.append({"value": "N/A", "label": "补充指标", "change": ""})
+                elif comp == "feature_cards" and len(rdata.get("features", [])) < 3:
+                    features = rdata.get("features", [])
+                    features.append({"icon": "💡", "title": "更多能力", "desc": "持续迭代中"})
+
+    # ────────────────────────────────────────────
+    # 组合格式工厂方法
+    # ────────────────────────────────────────────
+
+    def _create_composed_slide(self, pattern: str, config: Dict) -> Dict:
+        """
+        创建预设的组合格式页面。
+
+        pattern:
+          - dashboard_metrics: dashboard_4 + metric/stat cards
+          - split_stats_features: 2col + stat_cards | feature_cards
+          - sidebar_data_insight: sidebar + metric_cards | insight_cards
+          - hero_with_highlights: hero_grid + title_block | 3×metric_cards
+          - split_comparison: 2col + comparison_table | insight_cards
+          - sidebar_process: sidebar + process_flow | description_block
+          - hero_timeline: hero_grid + title_block | timeline_bar + 2×metric_cards
+          - dashboard_overview: dashboard_4 + 混合组件 (stat/feature/insight)
+        """
+        brief = config.get("brief", "")
+
+        if pattern == "dashboard_metrics":
+            return {"template": "dashboard_4", "regions": {
+                "tl": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "¥1.28亿", "label": "营收", "change": "+32%"},
+                ]}},
+                "tr": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "3200万", "label": "用户", "change": "+45%"},
+                ]}},
+                "bl": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "92%", "label": "续约率"},
+                ]}},
+                "br": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "NPS 78", "label": "满意度"},
+                ]}},
+            }}
+
+        elif pattern == "split_stats_features":
+            return {"template": "2col", "regions": {
+                "left": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "78%", "label": "市场占有率"},
+                    {"value": "¥3.2T", "label": "市场规模"},
+                    {"value": "65%", "label": "增长率"},
+                ]}},
+                "right": {"component": "feature_cards", "data": {"features": [
+                    {"icon": "🎯", "title": "精准定位", "desc": "基于数据驱动的精准分析策略"},
+                    {"icon": "⚡", "title": "高效执行", "desc": "系统化方法论确保快速落地"},
+                    {"icon": "📊", "title": "效果可量化", "desc": "全程数据追踪，ROI清晰可见"},
+                ]}},
+            }}
+
+        elif pattern == "sidebar_data_insight":
+            return {"template": "sidebar", "regions": {
+                "main": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "10M+", "label": "累计用户", "change": "+150%"},
+                    {"value": "99.9%", "label": "可用性", "change": "+0.3%"},
+                    {"value": "¥2.8亿", "label": "节省成本", "change": "+280%"},
+                ]}},
+                "sidebar": {"component": "insight_cards", "data": {"insights": [
+                    {"title": "核心发现", "text": "数据持续向好，核心指标稳步增长"},
+                    {"title": "下一步", "text": "聚焦高增长渠道，扩大市场优势"},
+                ]}},
+            }}
+
+        elif pattern == "hero_with_highlights":
+            return {"template": "hero_grid", "regions": {
+                "hero": {"component": "title_block", "data": {
+                    "title": f"{brief}关键数据" if brief else "关键数据",
+                    "subtitle": "核心指标一览",
+                }},
+                "col0": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "100%", "label": "完成度", "change": "+15%"},
+                ]}},
+                "col1": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "95%", "label": "满意度", "change": "+10%"},
+                ]}},
+                "col2": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "3x", "label": "效率提升", "change": "+200%"},
+                ]}},
+            }}
+
+        elif pattern == "split_comparison":
+            return {"template": "2col", "regions": {
+                "left": {"component": "comparison_table", "data": {
+                    "title": "方案对比",
+                    "headers": ["维度", "传统方案", "我们的方案", "竞品A"],
+                    "rows": [
+                        ["效果", [False, True, False]],
+                        ["效率", [False, True, True]],
+                        ["成本", [True, True, False]],
+                        ["创新", [False, True, False]],
+                    ],
+                    "highlight_col": 2,
+                }},
+                "right": {"component": "insight_cards", "data": {"insights": [
+                    {"title": "核心优势", "text": "在效果和创新维度全面领先，综合竞争力突出"},
+                    {"title": "差异化", "text": "独特的技术壁垒，竞品难以短期内复制"},
+                ]}},
+            }}
+
+        elif pattern == "sidebar_process":
+            return {"template": "sidebar", "regions": {
+                "main": {"component": "process_flow", "data": {
+                    "title": "工作流程",
+                    "steps": [
+                        {"num": "01", "title": "需求分析", "desc": "深入了解业务痛点"},
+                        {"num": "02", "title": "方案设计", "desc": "制定技术方案"},
+                        {"num": "03", "title": "快速开发", "desc": "敏捷迭代交付"},
+                        {"num": "04", "title": "上线运营", "desc": "持续优化迭代"},
+                    ],
+                }},
+                "sidebar": {"component": "description_block", "data": {
+                    "title": "方法优势",
+                    "description": "基于敏捷方法论，确保每个阶段都有明确的交付物和质量把控，降低项目风险。",
+                }},
+            }}
+
+        elif pattern == "hero_timeline":
+            return {"template": "hero_grid", "regions": {
+                "hero": {"component": "timeline_bar", "data": {
+                    "title": "发展路线图",
+                    "milestones": [
+                        {"date": "Q1", "title": "启动", "desc": "项目启动与团队组建"},
+                        {"date": "Q2", "title": "验证", "desc": "MVP验证与市场测试"},
+                        {"date": "Q3", "title": "扩展", "desc": "全面推广与规模化"},
+                        {"date": "Q4", "title": "突破", "desc": "行业标杆与生态建设"},
+                    ],
+                }},
+                "col0": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "100%", "label": "按期交付", "change": "+20%"},
+                ]}},
+                "col1": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "3x", "label": "效率提升", "change": "+200%"},
+                ]}},
+                "col2": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "95%", "label": "达标率", "change": "+15%"},
+                ]}},
+            }}
+
+        elif pattern == "dashboard_overview":
+            return {"template": "dashboard_4", "regions": {
+                "tl": {"component": "feature_cards", "data": {"features": [
+                    {"icon": "🎯", "title": "核心能力", "desc": "系统化的方法论支撑"},
+                    {"icon": "⚡", "title": "快速响应", "desc": "敏捷团队高效执行"},
+                ]}},
+                "tr": {"component": "stat_cards", "data": {"stats": [
+                    {"value": "Top3", "label": "行业排名"},
+                    {"value": "95%", "label": "客户满意度"},
+                ]}},
+                "bl": {"component": "metric_cards", "data": {"metrics": [
+                    {"value": "500+", "label": "服务客户", "change": "+80%"},
+                ]}},
+                "br": {"component": "insight_cards", "data": {"insights": [
+                    {"title": "趋势", "text": "市场需求持续增长，机会窗口明显"},
+                ]}},
+            }}
+
+        # 默认回退到 dashboard
+        return self._create_composed_slide("dashboard_metrics", config)
+
+    # ────────────────────────────────────────────
     # 辅助方法
     # ────────────────────────────────────────────
 
@@ -667,6 +1020,68 @@ class ProducerAgent:
                 "chart_path": "",
                 "insights": ["持续增长", "效率提升", "成本优化"],
             }}
+
+        elif layout == "process":
+            return {"layout": "process", "data": {
+                "title": "工作流程",
+                "steps": [
+                    {"num": "01", "title": "需求分析", "desc": "深入了解业务痛点"},
+                    {"num": "02", "title": "方案设计", "desc": "制定技术方案"},
+                    {"num": "03", "title": "快速开发", "desc": "敏捷迭代交付"},
+                    {"num": "04", "title": "上线运营", "desc": "持续优化迭代"},
+                ],
+            }}
+
+        elif layout == "funnel":
+            return {"layout": "funnel", "data": {
+                "title": "转化漏斗",
+                "stages": [
+                    {"label": "市场触达", "value": "1,000,000", "pct": 100},
+                    {"label": "感兴趣", "value": "300,000", "pct": 30},
+                    {"label": "试用注册", "value": "50,000", "pct": 5},
+                    {"label": "付费转化", "value": "8,000", "pct": 0.8},
+                ],
+            }}
+
+        elif layout == "cycle":
+            return {"layout": "cycle", "data": {
+                "title": "增长飞轮",
+                "center": brief[:6] if brief else "核心",
+                "items": [
+                    {"label": "创新"}, {"label": "增长"},
+                    {"label": "优化"}, {"label": "迭代"},
+                ],
+            }}
+
+        elif layout == "pyramid":
+            return {"layout": "pyramid", "data": {
+                "title": "能力架构",
+                "levels": [
+                    {"label": "基础设施", "desc": "底层架构支撑"},
+                    {"label": "数据层", "desc": "数据处理与分析"},
+                    {"label": "智能层", "desc": "AI核心能力"},
+                    {"label": "应用层", "desc": "面向用户的产品"},
+                ],
+            }}
+
+        elif layout == "matrix":
+            return {"layout": "matrix", "data": {
+                "title": "优先级矩阵",
+                "x_axis": "影响力",
+                "y_axis": "实施难度",
+                "cells": [
+                    {"x": 0, "y": 0, "title": "快速赢", "desc": "低难高收益"},
+                    {"x": 1, "y": 0, "title": "重点项目", "desc": "高难高收益"},
+                    {"x": 0, "y": 1, "title": "填空项", "desc": "低难低收益"},
+                    {"x": 1, "y": 1, "title": "暂缓", "desc": "高难低收益"},
+                ],
+            }}
+
+        # 组合格式布局
+        elif layout == "dashboard":
+            return self._create_composed_slide("dashboard_metrics", config)
+        elif layout == "split_data":
+            return self._create_composed_slide("split_stats_features", config)
 
         # 回退到 section
         return {"layout": "section", "data": {"section_num": "02", "title": "深入探索", "subtitle": ""}}

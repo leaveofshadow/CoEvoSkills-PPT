@@ -5,8 +5,10 @@ __pycache__/
 *.egg-info/
 
 # Generated outputs (can be regenerated)
-demo_*.pptx
-assets/
+outputs/
+
+# Evolution logs (can be regenerated)
+coevo_logs/
 
 # Office temp files
 ~$*
