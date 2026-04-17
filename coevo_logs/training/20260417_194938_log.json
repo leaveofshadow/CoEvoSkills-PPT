@@ -1,0 +1,200 @@
+{
+  "best_config": {
+    "brief": "新员工培训",
+    "scenario": "training",
+    "theme": "forest",
+    "family": "elegant",
+    "slides": [
+      {
+        "layout": "cover",
+        "data": {
+          "title": "新员工培训",
+          "subtitle": "高效沟通与演讲技巧",
+          "tagline": "内训课程 · 第3期",
+          "date": "2026年"
+        }
+      },
+      {
+        "layout": "section",
+        "data": {
+          "section_num": "01",
+          "title": "课程目标",
+          "subtitle": "掌握高效沟通的核心方法论"
+        }
+      },
+      {
+        "layout": "problem",
+        "data": {
+          "title": "为什么沟通这么难？",
+          "description": "研究表明，职场中70%的问题源于沟通不畅。有效的沟通能力是可以系统训练和提升的。",
+          "stats": [
+            {
+              "value": "70%",
+              "label": "职场问题源于沟通"
+            },
+            {
+              "value": "55%",
+              "label": "信息通过肢体语言传递"
+            },
+            {
+              "value": "93%",
+              "label": "沟通效果=内容+语调+肢体"
+            }
+          ]
+        }
+      },
+      {
+        "template": "sidebar",
+        "regions": {
+          "main": {
+            "component": "process_flow",
+            "data": {
+              "title": "学习方法",
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "倾听",
+                  "desc": "积极倾听理解需求"
+                },
+                {
+                  "num": "02",
+                  "title": "表达",
+                  "desc": "结构化清晰表达"
+                },
+                {
+                  "num": "03",
+                  "title": "反馈",
+                  "desc": "及时确认双向理解"
+                }
+              ]
+            }
+          },
+          "sidebar": {
+            "component": "stat_cards",
+            "data": {
+              "stats": [
+                {
+                  "value": "90%",
+                  "label": "学员满意度"
+                },
+                {
+                  "value": "3x",
+                  "label": "效率提升"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "solution",
+        "data": {
+          "title": "高效沟通三步法",
+          "subtitle": "经过验证的沟通方法论",
+          "features": [
+            {
+              "icon": "👂",
+              "title": "积极倾听",
+              "desc": "用耳朵、眼睛和心去理解对方的真实需求，避免预判和打断"
+            },
+            {
+              "icon": "💬",
+              "title": "清晰表达",
+              "desc": "结构化思维，用金字塔原理组织语言，让复杂信息简单明了"
+            },
+            {
+              "icon": "🔄",
+              "title": "反馈确认",
+              "desc": "及时复述和确认关键信息，确保双向理解的准确传递"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "data",
+        "data": {
+          "title": "培训效果预期",
+          "subtitle": "基于过往学员数据统计",
+          "metrics": [
+            {
+              "value": "3x",
+              "label": "沟通效率提升",
+              "change": "+200%"
+            },
+            {
+              "value": "50%",
+              "label": "误解减少",
+              "change": "-50%"
+            },
+            {
+              "value": "90%",
+              "label": "学员满意度",
+              "change": "+15%"
+            },
+            {
+              "value": "6h",
+              "label": "课程时长",
+              "change": "浓缩精华"
+            }
+          ],
+          "description": "参训学员平均3个月内可见明显改善，满意度持续领先同类课程"
+        }
+      },
+      {
+        "layout": "quote",
+        "data": {
+          "quote": "沟通的最大问题，是以为沟通已经发生了。",
+          "author": "萧伯纳",
+          "source": "",
+          "dark": true
+        }
+      },
+      {
+        "layout": "end",
+        "data": {
+          "title": "谢谢参与",
+          "subtitle": "实践是最好的老师",
+          "contact": {
+            "email": "training@company.com",
+            "web": "www.company.com"
+          }
+        }
+      }
+    ],
+    "version": 0
+  },
+  "best_score": 8.4,
+  "converged": true,
+  "total_rounds": 1,
+  "rules_version": 0,
+  "rule_mutations": [],
+  "log": [
+    {
+      "round": 1,
+      "score": 8.4,
+      "passed": true,
+      "severity": "passed",
+      "theme": "forest",
+      "slide_count": 8,
+      "layouts": [
+        "cover",
+        "section",
+        "problem",
+        "composed:sidebar",
+        "solution",
+        "data",
+        "quote",
+        "end"
+      ],
+      "dimensions": {
+        "hierarchy": 9.5,
+        "readability": 9.4,
+        "consistency": 7.5,
+        "innovation": 7.0,
+        "scenario_fit": 6.5
+      },
+      "improvements": [],
+      "duration_ms": 0
+    }
+  ]
+}
