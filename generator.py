@@ -28,8 +28,10 @@ class PitchDeckGenerator:
         gen.save("output.pptx")
     """
 
-    def __init__(self, theme: str = "deep_ocean", title: str = "Pitch Deck"):
-        self.ds = DesignSystem.create(theme)
+    def __init__(self, theme: str = "deep_ocean", title: str = "Pitch Deck",
+                 family: str = None):
+        self.ds = DesignSystem.create(theme, family=family)
+        self.family = family
         self.prs = Presentation()
         self.prs.slide_width = SLIDE_WIDTH
         self.prs.slide_height = SLIDE_HEIGHT
@@ -144,7 +146,7 @@ class PitchDeckGenerator:
 
     def add_cover(self, title="", subtitle="", tagline="", date=""):
         slide = self._slide()
-        CoverLayout(slide, self.ds).render(
+        CoverLayout(slide, self.ds, family=self.family).render(
             title=title or self._title_meta,
             subtitle=subtitle, tagline=tagline, date=date,
         )
@@ -152,7 +154,7 @@ class PitchDeckGenerator:
 
     def add_problem(self, title="问题", description="", stats=None):
         slide = self._slide()
-        ProblemLayout(slide, self.ds).render(
+        ProblemLayout(slide, self.ds, family=self.family).render(
             title=title, description=description,
             stats=stats or [],
         )
@@ -160,7 +162,7 @@ class PitchDeckGenerator:
 
     def add_solution(self, title="解决方案", subtitle="", features=None):
         slide = self._slide()
-        SolutionLayout(slide, self.ds).render(
+        SolutionLayout(slide, self.ds, family=self.family).render(
             title=title, subtitle=subtitle,
             features=features or [],
         )
@@ -169,7 +171,7 @@ class PitchDeckGenerator:
     def add_data(self, title="核心数据", subtitle="", metrics=None,
                  description=""):
         slide = self._slide()
-        DataLayout(slide, self.ds).render(
+        DataLayout(slide, self.ds, family=self.family).render(
             title=title, subtitle=subtitle,
             metrics=metrics or [], description=description,
         )
@@ -177,14 +179,14 @@ class PitchDeckGenerator:
 
     def add_team(self, title="核心团队", members=None):
         slide = self._slide()
-        TeamLayout(slide, self.ds).render(
+        TeamLayout(slide, self.ds, family=self.family).render(
             title=title, members=members or [],
         )
         return self
 
     def add_timeline(self, title="发展里程碑", milestones=None):
         slide = self._slide()
-        TimelineLayout(slide, self.ds).render(
+        TimelineLayout(slide, self.ds, family=self.family).render(
             title=title, milestones=milestones or [],
         )
         return self
@@ -192,7 +194,7 @@ class PitchDeckGenerator:
     def add_comparison(self, title="竞争优势", headers=None, rows=None,
                        highlight_col=1):
         slide = self._slide()
-        ComparisonLayout(slide, self.ds).render(
+        ComparisonLayout(slide, self.ds, family=self.family).render(
             title=title, headers=headers or [], rows=rows or [],
             highlight_col=highlight_col,
         )
@@ -200,14 +202,14 @@ class PitchDeckGenerator:
 
     def add_quote(self, quote="", author="", source="", dark=False):
         slide = self._slide()
-        QuoteLayout(slide, self.ds).render(
+        QuoteLayout(slide, self.ds, family=self.family).render(
             quote=quote, author=author, source=source, dark=dark,
         )
         return self
 
     def add_section(self, section_num="", title="", subtitle=""):
         slide = self._slide()
-        SectionLayout(slide, self.ds).render(
+        SectionLayout(slide, self.ds, family=self.family).render(
             section_num=section_num, title=title, subtitle=subtitle,
         )
         return self
@@ -215,7 +217,7 @@ class PitchDeckGenerator:
     def add_chart(self, title="", chart_path="", subtitle="",
                   insights=None, layout="full"):
         slide = self._slide()
-        ChartLayout(slide, self.ds).render(
+        ChartLayout(slide, self.ds, family=self.family).render(
             title=title, chart_path=chart_path, subtitle=subtitle,
             insights=insights, layout=layout,
         )
@@ -224,7 +226,7 @@ class PitchDeckGenerator:
     def add_image_hero(self, title="", subtitle="", image_path="",
                        dark_overlay=True, overlay_alpha=0.45):
         slide = self._slide()
-        ImageHeroLayout(slide, self.ds).render(
+        ImageHeroLayout(slide, self.ds, family=self.family).render(
             title=title, subtitle=subtitle, image_path=image_path,
             dark_overlay=dark_overlay, overlay_alpha=overlay_alpha,
         )
@@ -232,7 +234,7 @@ class PitchDeckGenerator:
 
     def add_end(self, title="谢谢", subtitle="", contact=None):
         slide = self._slide()
-        EndLayout(slide, self.ds).render(
+        EndLayout(slide, self.ds, family=self.family).render(
             title=title, subtitle=subtitle,
             contact=contact or {},
         )

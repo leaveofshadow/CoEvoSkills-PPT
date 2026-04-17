@@ -236,13 +236,26 @@ class DesignSystem:
     spacing: Spacing = field(default_factory=Spacing)
 
     @staticmethod
-    def create(theme: str = "deep_ocean") -> "DesignSystem":
+    def create(theme: str = "deep_ocean", family=None) -> "DesignSystem":
         if theme not in PALETTES:
             raise ValueError(
                 f"Unknown theme '{theme}'. "
                 f"Available: {list(PALETTES.keys())}"
             )
-        return DesignSystem(colors=PALETTES[theme])
+        colors = PALETTES[theme]
+        typo = Typography()
+        grid = Grid()
+
+        # 模板族覆盖 typography/grid
+        if family is not None:
+            from template_families import get_family
+            fam = get_family(family) if isinstance(family, str) else family
+            if fam.typography_overrides:
+                typo = Typography(**fam.typography_overrides)
+            if fam.grid_overrides:
+                grid = Grid(**fam.grid_overrides)
+
+        return DesignSystem(colors=colors, typography=typo, grid=grid)
 
     @staticmethod
     def themes() -> list:
