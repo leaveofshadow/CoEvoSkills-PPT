@@ -1,0 +1,188 @@
+{
+  "best_config": {
+    "brief": "论文答辩",
+    "scenario": "academic",
+    "theme": "deep_ocean",
+    "family": "elegant",
+    "slides": [
+      {
+        "layout": "cover",
+        "data": {
+          "title": "论文答辩",
+          "subtitle": "基于深度学习的智能PPT生成方法研究",
+          "tagline": "导师：XXX教授  |  答辩人：XXX",
+          "date": "2026年6月"
+        }
+      },
+      {
+        "layout": "section",
+        "data": {
+          "section_num": "01",
+          "title": "研究背景",
+          "subtitle": "问题提出与研究意义"
+        }
+      },
+      {
+        "layout": "problem",
+        "data": {
+          "title": "研究问题",
+          "description": "现有PPT自动生成方法存在设计质量不稳定、场景适配性差、用户交互成本高等问题。",
+          "stats": [
+            {
+              "value": "87%",
+              "label": "用户对现有工具不满意"
+            },
+            {
+              "value": "3.5h",
+              "label": "平均制作一份PPT耗时"
+            },
+            {
+              "value": "62%",
+              "label": "设计质量不达标率"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "solution",
+        "data": {
+          "title": "研究方法",
+          "subtitle": "提出CoEvo-PPT协同进化框架",
+          "features": [
+            {
+              "icon": "🧬",
+              "title": "协同进化",
+              "desc": "生产者-评估者对抗式进化，持续优化设计质量"
+            },
+            {
+              "icon": "📊",
+              "title": "多维评估",
+              "desc": "5维度量化评估体系，覆盖视觉与内容质量"
+            },
+            {
+              "icon": "🎯",
+              "title": "场景适配",
+              "desc": "10种场景模板库，自动匹配最优设计策略"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "data",
+        "data": {
+          "title": "实验结果",
+          "subtitle": "与基线方法对比",
+          "metrics": [
+            {
+              "value": "92.3%",
+              "label": "设计质量评分",
+              "change": "+23%"
+            },
+            {
+              "value": "4.6/5",
+              "label": "用户满意度",
+              "change": "+1.2"
+            },
+            {
+              "value": "45s",
+              "label": "平均生成时间",
+              "change": "-68%"
+            },
+            {
+              "value": "95%",
+              "label": "场景适配率",
+              "change": "+30%"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "timeline",
+        "data": {
+          "title": "研究进展",
+          "milestones": [
+            {
+              "date": "2025.03",
+              "title": "文献调研",
+              "desc": "完成国内外文献综述"
+            },
+            {
+              "date": "2025.06",
+              "title": "方法设计",
+              "desc": "提出CoEvo-PPT框架"
+            },
+            {
+              "date": "2025.12",
+              "title": "实验验证",
+              "desc": "完成对比实验和消融实验"
+            },
+            {
+              "date": "2026.03",
+              "title": "论文撰写",
+              "desc": "完成论文初稿和修改"
+            },
+            {
+              "date": "2026.06",
+              "title": "答辩",
+              "desc": "提交终稿并答辩"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "quote",
+        "data": {
+          "quote": "好的设计不是装饰，而是沟通的桥梁。",
+          "author": "Edward Tufte",
+          "source": "《视觉化展示》",
+          "dark": false
+        }
+      },
+      {
+        "layout": "end",
+        "data": {
+          "title": "谢谢各位老师",
+          "subtitle": "恳请批评指正",
+          "contact": {
+            "email": "student@university.edu.cn"
+          }
+        }
+      }
+    ],
+    "version": 0
+  },
+  "best_score": 8.0,
+  "converged": true,
+  "total_rounds": 1,
+  "rules_version": 0,
+  "rule_mutations": [],
+  "log": [
+    {
+      "round": 1,
+      "score": 8.0,
+      "passed": true,
+      "severity": "passed",
+      "theme": "deep_ocean",
+      "slide_count": 8,
+      "layouts": [
+        "cover",
+        "section",
+        "problem",
+        "solution",
+        "data",
+        "timeline",
+        "quote",
+        "end"
+      ],
+      "dimensions": {
+        "hierarchy": 9.5,
+        "readability": 9.1,
+        "consistency": 7.5,
+        "innovation": 6.5,
+        "scenario_fit": 6.5
+      },
+      "improvements": [],
+      "duration_ms": 0
+    }
+  ]
+}
