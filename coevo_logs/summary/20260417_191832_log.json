@@ -1,0 +1,194 @@
+{
+  "best_config": {
+    "brief": "年终总结",
+    "scenario": "summary",
+    "theme": "sunset",
+    "family": "elegant",
+    "slides": [
+      {
+        "layout": "cover",
+        "data": {
+          "title": "年终总结",
+          "subtitle": "回顾与展望：在不确定中寻找确定性",
+          "tagline": "2026年度总结",
+          "date": "2026年12月"
+        }
+      },
+      {
+        "layout": "section",
+        "data": {
+          "section_num": "PART 01",
+          "title": "成绩与反思",
+          "subtitle": "真实面对，方能持续成长"
+        }
+      },
+      {
+        "layout": "data",
+        "data": {
+          "title": "核心数据一览",
+          "subtitle": "全年关键指标追踪",
+          "metrics": [
+            {
+              "value": "¥5亿",
+              "label": "年度营收",
+              "change": "+45%"
+            },
+            {
+              "value": "5000万",
+              "label": "累计用户",
+              "change": "+120%"
+            },
+            {
+              "value": "92%",
+              "label": "目标完成率",
+              "change": "+12%"
+            },
+            {
+              "value": "4.5/5",
+              "label": "团队评分",
+              "change": "+0.5"
+            }
+          ],
+          "description": "虽有挑战，但团队展现了强大的韧性和执行力"
+        }
+      },
+      {
+        "layout": "problem",
+        "data": {
+          "title": "遇到的挑战",
+          "description": "坦诚面对：市场竞争加剧、用户增长放缓、技术债务积累，每一个挑战都是成长的养分。",
+          "stats": [
+            {
+              "value": "35%",
+              "label": "市场竞争强度增加"
+            },
+            {
+              "value": "15%",
+              "label": "获客成本上升"
+            },
+            {
+              "value": "20%",
+              "label": "技术债务占比"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "solution",
+        "data": {
+          "title": "应对策略",
+          "subtitle": "化挑战为机遇",
+          "features": [
+            {
+              "icon": "🔬",
+              "title": "差异化创新",
+              "desc": "深耕核心技术壁垒，打造竞品难以复制的差异化优势"
+            },
+            {
+              "icon": "💰",
+              "title": "精细化运营",
+              "desc": "从粗放增长转向精细化运营，提升LTV/CAC比至行业领先"
+            },
+            {
+              "icon": "🛠️",
+              "title": "技术升级",
+              "desc": "启动技术债务清理计划，Q2前完成核心架构重构"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "section",
+        "data": {
+          "section_num": "PART 02",
+          "title": "2027 规划",
+          "subtitle": "聚焦关键战役"
+        }
+      },
+      {
+        "layout": "timeline",
+        "data": {
+          "title": "2027 关键里程碑",
+          "milestones": [
+            {
+              "date": "Q1",
+              "title": "技术重构",
+              "desc": "完成核心系统升级，技术债务减半"
+            },
+            {
+              "date": "Q2",
+              "title": "新品发布",
+              "desc": "4.0版本上线，AI能力跃升"
+            },
+            {
+              "date": "Q3",
+              "title": "市场突破",
+              "desc": "新市场拓展，海外营收占比超20%"
+            },
+            {
+              "date": "Q4",
+              "title": "IPO冲刺",
+              "desc": "完成审计和申报，启动上市流程"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "quote",
+        "data": {
+          "quote": "回顾过去不是为了沉湎，而是为了更好地前行。",
+          "author": "年度总结寄语",
+          "source": "",
+          "dark": true
+        }
+      },
+      {
+        "layout": "end",
+        "data": {
+          "title": "2027，再出发",
+          "subtitle": "保持初心，砥砺前行",
+          "contact": {
+            "email": "team@company.com",
+            "web": "www.company.com"
+          }
+        }
+      }
+    ],
+    "version": 0
+  },
+  "best_score": 8.0,
+  "converged": true,
+  "total_rounds": 1,
+  "rules_version": 0,
+  "rule_mutations": [],
+  "log": [
+    {
+      "round": 1,
+      "score": 8.0,
+      "passed": true,
+      "severity": "passed",
+      "theme": "sunset",
+      "slide_count": 9,
+      "layouts": [
+        "cover",
+        "section",
+        "data",
+        "problem",
+        "solution",
+        "section",
+        "timeline",
+        "quote",
+        "end"
+      ],
+      "dimensions": {
+        "hierarchy": 9.5,
+        "readability": 9.4,
+        "consistency": 7.5,
+        "innovation": 6.5,
+        "scenario_fit": 6.5
+      },
+      "improvements": [],
+      "duration_ms": 0
+    }
+  ]
+}
