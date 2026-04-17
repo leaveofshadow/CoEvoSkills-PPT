@@ -1,0 +1,248 @@
+{
+  "best_config": {
+    "brief": "商务汇报",
+    "scenario": "business",
+    "theme": "deep_ocean",
+    "family": "elegant",
+    "slides": [
+      {
+        "layout": "cover",
+        "data": {
+          "title": "商务汇报",
+          "subtitle": "2026年度第一季度工作汇报",
+          "tagline": "稳中求进，创新突破",
+          "date": "2026年4月"
+        }
+      },
+      {
+        "layout": "section",
+        "data": {
+          "section_num": "PART 01",
+          "title": "业绩回顾",
+          "subtitle": "核心业务指标全面达成"
+        }
+      },
+      {
+        "layout": "data",
+        "data": {
+          "title": "核心业绩指标",
+          "subtitle": "2026 Q1 vs 2025 Q1",
+          "metrics": [
+            {
+              "value": "¥1.28亿",
+              "label": "营收",
+              "change": "+32%"
+            },
+            {
+              "value": "3,200万",
+              "label": "活跃用户",
+              "change": "+45%"
+            },
+            {
+              "value": "92%",
+              "label": "客户续约率",
+              "change": "+5%"
+            },
+            {
+              "value": "NPS 78",
+              "label": "用户满意度",
+              "change": "+12"
+            }
+          ],
+          "description": "同比增速超出行业平均水平2倍"
+        }
+      },
+      {
+        "layout": "comparison",
+        "data": {
+          "title": "目标达成情况",
+          "headers": [
+            "指标",
+            "目标",
+            "实际",
+            "达成"
+          ],
+          "rows": [
+            [
+              "营收增长",
+              [
+                false,
+                true,
+                true
+              ]
+            ],
+            [
+              "用户增长",
+              [
+                false,
+                true,
+                true
+              ]
+            ],
+            [
+              "成本控制",
+              [
+                false,
+                false,
+                true
+              ]
+            ],
+            [
+              "产品迭代",
+              [
+                false,
+                true,
+                false
+              ]
+            ]
+          ],
+          "highlight_col": 3
+        }
+      },
+      {
+        "template": "dashboard_4",
+        "regions": {
+          "tl": {
+            "component": "metric_cards",
+            "data": {
+              "metrics": [
+                {
+                  "value": "¥1.28亿",
+                  "label": "营收",
+                  "change": "+32%"
+                }
+              ]
+            }
+          },
+          "tr": {
+            "component": "metric_cards",
+            "data": {
+              "metrics": [
+                {
+                  "value": "3,200万",
+                  "label": "活跃用户",
+                  "change": "+45%"
+                }
+              ]
+            }
+          },
+          "bl": {
+            "component": "stat_cards",
+            "data": {
+              "stats": [
+                {
+                  "value": "92%",
+                  "label": "续约率"
+                }
+              ]
+            }
+          },
+          "br": {
+            "component": "stat_cards",
+            "data": {
+              "stats": [
+                {
+                  "value": "NPS 78",
+                  "label": "满意度"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "section",
+        "data": {
+          "section_num": "PART 02",
+          "title": "未来规划",
+          "subtitle": "拥抱变化，持续增长"
+        }
+      },
+      {
+        "layout": "timeline",
+        "data": {
+          "title": "Q2 重点计划",
+          "milestones": [
+            {
+              "date": "4月",
+              "title": "新品发布",
+              "desc": "推出2.0版本"
+            },
+            {
+              "date": "5月",
+              "title": "渠道拓展",
+              "desc": "新增3个区域"
+            },
+            {
+              "date": "6月",
+              "title": "团队扩张",
+              "desc": "招聘50名核心人才"
+            },
+            {
+              "date": "Q3",
+              "title": "战略升级",
+              "desc": "启动B轮融资"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "quote",
+        "data": {
+          "quote": "创新不是选择，而是生存的必需。",
+          "author": "管理团队",
+          "source": "2026年战略共识",
+          "dark": true
+        }
+      },
+      {
+        "layout": "end",
+        "data": {
+          "title": "谢谢",
+          "subtitle": "期待您的宝贵意见",
+          "contact": {
+            "email": "report@company.com"
+          }
+        }
+      }
+    ],
+    "version": 0
+  },
+  "best_score": 7.5,
+  "converged": true,
+  "total_rounds": 1,
+  "rules_version": 0,
+  "rule_mutations": [],
+  "log": [
+    {
+      "round": 1,
+      "score": 7.5,
+      "passed": true,
+      "severity": "passed",
+      "theme": "deep_ocean",
+      "slide_count": 9,
+      "layouts": [
+        "cover",
+        "section",
+        "data",
+        "comparison",
+        "composed:dashboard_4",
+        "section",
+        "timeline",
+        "quote",
+        "end"
+      ],
+      "dimensions": {
+        "hierarchy": 9.0,
+        "readability": 7.5,
+        "consistency": 7.5,
+        "innovation": 7.0,
+        "scenario_fit": 6.0
+      },
+      "improvements": [
+        "文案可以更详细，增加具体数据或案例"
+      ],
+      "duration_ms": 0
+    }
+  ]
+}
