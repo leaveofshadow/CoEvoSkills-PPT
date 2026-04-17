@@ -1,0 +1,293 @@
+{
+  "best_config": {
+    "brief": "年终总结",
+    "scenario": "summary",
+    "theme": "sunset",
+    "family": "elegant",
+    "slides": [
+      {
+        "layout": "cover",
+        "data": {
+          "title": "年终总结",
+          "subtitle": "2026年度工作总结与2027展望",
+          "tagline": "乘风破浪，未来可期",
+          "date": "2026年12月"
+        }
+      },
+      {
+        "layout": "section",
+        "data": {
+          "section_num": "PART 01",
+          "title": "年度回顾",
+          "subtitle": "不平凡的2026"
+        }
+      },
+      {
+        "layout": "data",
+        "data": {
+          "title": "年度成绩单",
+          "subtitle": "用数据说话",
+          "metrics": [
+            {
+              "value": "¥5亿",
+              "label": "年度营收",
+              "change": "+45%"
+            },
+            {
+              "value": "5000万",
+              "label": "累计用户",
+              "change": "+120%"
+            },
+            {
+              "value": "300+",
+              "label": "企业客户",
+              "change": "+80%"
+            },
+            {
+              "value": "98%",
+              "label": "客户满意度",
+              "change": "+8%"
+            }
+          ],
+          "description": "超额完成年度目标，多项指标创历史新高，为2027年奠定坚实基础"
+        }
+      },
+      {
+        "layout": "solution",
+        "data": {
+          "title": "年度亮点",
+          "subtitle": "三大关键成就",
+          "features": [
+            {
+              "icon": "🏆",
+              "title": "产品突破",
+              "desc": "发布3.0版本，NPS评分从45提升至72，用户口碑大幅提升"
+            },
+            {
+              "icon": "🌍",
+              "title": "市场拓展",
+              "desc": "成功开拓东南亚3国市场，海外营收占比突破15%"
+            },
+            {
+              "icon": "👨‍💻",
+              "title": "团队成长",
+              "desc": "团队规模翻倍至200人，核心人才留存率95%，内部晋升率30%"
+            }
+          ]
+        }
+      },
+      {
+        "template": "hero_grid",
+        "regions": {
+          "hero": {
+            "component": "timeline_bar",
+            "data": {
+              "title": "年度关键里程碑",
+              "milestones": [
+                {
+                  "date": "Q1",
+                  "title": "产品升级",
+                  "desc": "3.0版本发布"
+                },
+                {
+                  "date": "Q2",
+                  "title": "市场拓展",
+                  "desc": "海外市场突破"
+                },
+                {
+                  "date": "Q3",
+                  "title": "生态建设",
+                  "desc": "开放平台上线"
+                },
+                {
+                  "date": "Q4",
+                  "title": "资本运作",
+                  "desc": "启动IPO进程"
+                }
+              ]
+            }
+          },
+          "col0": {
+            "component": "metric_cards",
+            "data": {
+              "metrics": [
+                {
+                  "value": "¥5亿",
+                  "label": "营收",
+                  "change": "+45%"
+                }
+              ]
+            }
+          },
+          "col1": {
+            "component": "metric_cards",
+            "data": {
+              "metrics": [
+                {
+                  "value": "120%",
+                  "label": "目标完成",
+                  "change": "+20%"
+                }
+              ]
+            }
+          },
+          "col2": {
+            "component": "metric_cards",
+            "data": {
+              "metrics": [
+                {
+                  "value": "A+",
+                  "label": "团队评级",
+                  "change": "↑2级"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "comparison",
+        "data": {
+          "title": "年度 vs 目标",
+          "headers": [
+            "指标",
+            "年度目标",
+            "实际达成",
+            "超预期"
+          ],
+          "rows": [
+            [
+              "营收",
+              [
+                false,
+                true,
+                true
+              ]
+            ],
+            [
+              "用户增长",
+              [
+                false,
+                true,
+                true
+              ]
+            ],
+            [
+              "客户满意度",
+              [
+                false,
+                true,
+                true
+              ]
+            ],
+            [
+              "团队建设",
+              [
+                false,
+                true,
+                false
+              ]
+            ]
+          ],
+          "highlight_col": 3
+        }
+      },
+      {
+        "layout": "quote",
+        "data": {
+          "quote": "每一次危机，都是成长的契机。2026年我们做到了。",
+          "author": "CEO年度寄语",
+          "source": "",
+          "dark": true
+        }
+      },
+      {
+        "layout": "section",
+        "data": {
+          "section_num": "PART 02",
+          "title": "2027 展望",
+          "subtitle": "更大的梦想，更强的执行"
+        }
+      },
+      {
+        "layout": "timeline",
+        "data": {
+          "title": "2027 战略路线图",
+          "milestones": [
+            {
+              "date": "Q1",
+              "title": "产品升级",
+              "desc": "AI能力全面升级，发布4.0版本"
+            },
+            {
+              "date": "Q2",
+              "title": "市场扩张",
+              "desc": "进军欧洲市场，本地化运营"
+            },
+            {
+              "date": "Q3",
+              "title": "生态建设",
+              "desc": "开放平台上线，构建开发者社区"
+            },
+            {
+              "date": "Q4",
+              "title": "资本运作",
+              "desc": "启动IPO进程，冲刺上市目标"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "end",
+        "data": {
+          "title": "2027，一起加油",
+          "subtitle": "新年快乐",
+          "contact": {
+            "email": "team@company.com",
+            "web": "www.company.com",
+            "phone": "400-XXX-XXXX"
+          }
+        }
+      }
+    ],
+    "version": 0
+  },
+  "best_score": 7.6,
+  "converged": true,
+  "total_rounds": 1,
+  "rules_version": 0,
+  "rule_mutations": [],
+  "log": [
+    {
+      "round": 1,
+      "score": 7.6,
+      "passed": true,
+      "severity": "passed",
+      "theme": "sunset",
+      "slide_count": 10,
+      "layouts": [
+        "cover",
+        "section",
+        "data",
+        "solution",
+        "composed:hero_grid",
+        "comparison",
+        "quote",
+        "section",
+        "timeline",
+        "end"
+      ],
+      "dimensions": {
+        "hierarchy": 9.0,
+        "readability": 8.4,
+        "consistency": 7.5,
+        "innovation": 7.0,
+        "scenario_fit": 6.0
+      },
+      "improvements": [
+        "文案可以更详细，增加具体数据或案例"
+      ],
+      "duration_ms": 0
+    }
+  ]
+}
