@@ -200,6 +200,26 @@ def create_business_skill(brief: str = "商务汇报", variant: int = 0) -> Desi
                     {"date": "Q3", "title": "战略升级", "desc": "启动B轮融资"},
                 ],
             }},
+            {"layout": "cycle", "data": {
+                "title": "业务增长闭环",
+                "subtitle": "持续迭代，飞轮效应",
+                "steps": [
+                    {"label": "洞察", "desc": "市场与用户洞察"},
+                    {"label": "决策", "desc": "数据驱动决策"},
+                    {"label": "执行", "desc": "敏捷高效执行"},
+                    {"label": "复盘", "desc": "深度复盘优化"},
+                ],
+            }},
+            {"layout": "matrix", "data": {
+                "title": "资源配置矩阵",
+                "subtitle": "投入产出四象限分析",
+                "quadrants": [
+                    {"label": "高投入高回报", "items": ["核心产品迭代", "渠道拓展"]},
+                    {"label": "低投入高回报", "items": ["流程优化", "自动化"]},
+                    {"label": "高投入低回报", "items": ["边缘业务维护"]},
+                    {"label": "低投入低回报", "items": ["历史系统兼容"]},
+                ],
+            }},
             {"layout": "quote", "data": {
                 "quote": "创新不是选择，而是生存的必需。",
                 "author": "管理团队",
@@ -325,6 +345,16 @@ def create_work_report_skill(brief: str = "述职报告", variant: int = 0) -> D
                     {"icon": "👥", "title": "团队培养", "desc": "指导3名初级工程师成长为骨干"},
                 ],
             }},
+            {"layout": "process", "data": {
+                "title": "工作方法论",
+                "subtitle": "系统化的高效执行流程",
+                "steps": [
+                    {"label": "需求分析", "desc": "深度理解业务目标与技术约束"},
+                    {"label": "方案设计", "desc": "权衡取舍，选择最优技术路径"},
+                    {"label": "敏捷迭代", "desc": "两周一迭代，快速验证反馈"},
+                    {"label": "复盘总结", "desc": "沉淀经验，形成可复用资产"},
+                ],
+            }},
             {"layout": "section", "data": {
                 "section_num": "PART 02",
                 "title": "展望未来",
@@ -338,6 +368,12 @@ def create_work_report_skill(brief: str = "述职报告", variant: int = 0) -> D
                     {"date": "Q3", "title": "团队建设", "desc": "搭建5人专项团队"},
                     {"date": "Q4", "title": "创新突破", "desc": "申请2项技术专利"},
                 ],
+            }},
+            {"layout": "quote", "data": {
+                "quote": "做好每一件小事，就是最大的不平凡。",
+                "author": "个人感悟",
+                "source": "2026年度述职",
+                "dark": True,
             }},
             {"layout": "end", "data": {
                 "title": "感谢聆听",

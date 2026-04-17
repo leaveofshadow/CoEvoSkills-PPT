@@ -238,17 +238,17 @@ class ProducerAgent:
         if severity == "critical":
             return self._strategy_algorithm_substitution(config, feedback)
 
-        # 找出所有需要改进的维度 (分数 < 7)
+        # 找出所有需要改进的维度 (分数 < 8)
         weak_dims = [(k, v) for k, v in dimensions.items()
-                     if isinstance(v, (int, float)) and v < 7]
+                     if isinstance(v, (int, float)) and v < 8]
         weak_dims.sort(key=lambda x: x[1])
 
         applied_strategies = set()
 
         # 按最弱维度优先，应用针对性策略
         for dim_name, dim_score in weak_dims:
-            if dim_score >= 6:
-                continue  # 中等偏上，小修即可
+            if dim_score >= 7:
+                continue  # 已接近优秀，跳过
 
             if dim_name == "innovation" and "innovation" not in applied_strategies:
                 self._strategy_boost_innovation(config)
@@ -275,20 +275,18 @@ class ProducerAgent:
                 self._strategy_evolve_composed(config, focus="auto")
                 applied_strategies.add("scenario_fit")
 
-        # 如果所有维度都 >= 6 但未通过，尝试通用改进
+        # 如果所有维度都 >= 7 但未通过，批量小幅提升所有弱维度
         if not applied_strategies:
-            # 选取分数最低的维度做小幅提升
-            if weak_dims:
-                weakest = weak_dims[0][0]
-                if weakest == "innovation":
+            for dim_name, dim_score in weak_dims:
+                if dim_name == "innovation":
                     self._strategy_boost_innovation(config, minor=True)
-                elif weakest == "readability":
+                elif dim_name == "readability":
                     self._strategy_boost_readability(config, minor=True)
-                elif weakest == "hierarchy":
+                elif dim_name == "hierarchy":
                     self._strategy_boost_hierarchy(config, minor=True)
-                elif weakest == "consistency":
+                elif dim_name == "consistency":
                     self._strategy_boost_consistency(config, minor=True)
-                elif weakest == "scenario_fit":
+                elif dim_name == "scenario_fit":
                     self._strategy_boost_scenario_fit(config, minor=True)
 
         # 从建议中应用改进

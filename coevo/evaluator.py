@@ -232,7 +232,7 @@ class EvaluatorAgent:
             "hierarchy": 5.0,
             "readability": 5.0,
             "consistency": 5.0,
-            "innovation": 4.0,  # 创新基线更低，需要主动争取
+            "innovation": 5.0,  # 与其他维度对齐
             "scenario_fit": 5.0,
         }
         issues = []
