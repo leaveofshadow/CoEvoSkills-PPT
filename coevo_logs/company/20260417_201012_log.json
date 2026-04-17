@@ -1,0 +1,274 @@
+{
+  "best_config": {
+    "brief": "公司介绍",
+    "scenario": "company",
+    "theme": "corporate",
+    "family": "elegant",
+    "slides": [
+      {
+        "layout": "cover",
+        "data": {
+          "title": "公司介绍",
+          "subtitle": "以技术创新重塑行业格局",
+          "tagline": "技术领先 · 客户至上 · 全球视野",
+          "date": "2026"
+        }
+      },
+      {
+        "layout": "problem",
+        "data": {
+          "title": "行业痛点",
+          "description": "传统企业数字化转型面临技术门槛高、实施周期长、ROI不确定三大挑战。",
+          "stats": [
+            {
+              "value": "78%",
+              "label": "企业数字化转型受阻"
+            },
+            {
+              "value": "18个月",
+              "label": "平均项目实施周期"
+            },
+            {
+              "value": "¥3.5T",
+              "label": "数字化转型市场规模"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "solution",
+        "data": {
+          "title": "我们的方案",
+          "subtitle": "一站式数字化转型平台",
+          "features": [
+            {
+              "icon": "🧠",
+              "title": "智能中台",
+              "desc": "统一数据治理与AI能力输出，降低80%技术接入成本"
+            },
+            {
+              "icon": "⚡",
+              "title": "敏捷交付",
+              "desc": "模块化架构支持快速部署，2周完成核心系统上线"
+            },
+            {
+              "icon": "🌐",
+              "title": "开放生态",
+              "desc": "200+API接口，与主流SaaS平台无缝对接，构建生态闭环"
+            }
+          ]
+        }
+      },
+      {
+        "template": "hero_grid",
+        "regions": {
+          "hero": {
+            "component": "title_block",
+            "data": {
+              "title": "企业规模",
+              "subtitle": "稳健增长的行业领先者"
+            }
+          },
+          "col0": {
+            "component": "metric_cards",
+            "data": {
+              "metrics": [
+                {
+                  "value": "5000+",
+                  "label": "企业客户",
+                  "change": "+800"
+                }
+              ]
+            }
+          },
+          "col1": {
+            "component": "metric_cards",
+            "data": {
+              "metrics": [
+                {
+                  "value": "2000+",
+                  "label": "员工",
+                  "change": "+300"
+                }
+              ]
+            }
+          },
+          "col2": {
+            "component": "metric_cards",
+            "data": {
+              "metrics": [
+                {
+                  "value": "¥50亿",
+                  "label": "年营收",
+                  "change": "+35%"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "data",
+        "data": {
+          "title": "技术实力",
+          "subtitle": "行业领先的技术指标",
+          "metrics": [
+            {
+              "value": "99.99%",
+              "label": "系统可用性",
+              "change": "+0.09%"
+            },
+            {
+              "value": "50ms",
+              "label": "平均响应时间",
+              "change": "-60%"
+            },
+            {
+              "value": "200+",
+              "label": "技术专利",
+              "change": "+45"
+            },
+            {
+              "value": "1000+",
+              "label": "API接口",
+              "change": "+300"
+            }
+          ],
+          "description": "自研核心技术栈，支持百万级并发和PB级数据处理"
+        }
+      },
+      {
+        "layout": "comparison",
+        "data": {
+          "title": "技术优势对比",
+          "headers": [
+            "能力",
+            "传统方案",
+            "我们",
+            "竞品A"
+          ],
+          "rows": [
+            [
+              "部署周期",
+              [
+                false,
+                true,
+                false
+              ]
+            ],
+            [
+              "系统稳定性",
+              [
+                false,
+                true,
+                true
+              ]
+            ],
+            [
+              "开放API",
+              [
+                false,
+                true,
+                false
+              ]
+            ],
+            [
+              "AI能力",
+              [
+                false,
+                true,
+                true
+              ]
+            ],
+            [
+              "性价比",
+              [
+                false,
+                true,
+                false
+              ]
+            ]
+          ],
+          "highlight_col": 2
+        }
+      },
+      {
+        "layout": "timeline",
+        "data": {
+          "title": "技术演进",
+          "milestones": [
+            {
+              "date": "2015",
+              "title": "基础平台",
+              "desc": "核心框架研发完成"
+            },
+            {
+              "date": "2018",
+              "title": "AI赋能",
+              "desc": "引入深度学习引擎"
+            },
+            {
+              "date": "2022",
+              "title": "云原生",
+              "desc": "全面云原生架构升级"
+            },
+            {
+              "date": "2026",
+              "title": "AGI时代",
+              "desc": "大模型深度集成"
+            }
+          ]
+        }
+      },
+      {
+        "layout": "end",
+        "data": {
+          "title": "共创新未来",
+          "subtitle": "让技术为每一个企业赋能",
+          "contact": {
+            "email": "tech@company.com",
+            "web": "www.company.com",
+            "phone": "400-XXX-XXXX"
+          }
+        }
+      }
+    ],
+    "version": 0
+  },
+  "best_score": 7.7,
+  "converged": true,
+  "total_rounds": 1,
+  "rules_version": 0,
+  "rule_mutations": [],
+  "log": [
+    {
+      "round": 1,
+      "score": 7.7,
+      "passed": true,
+      "severity": "passed",
+      "theme": "corporate",
+      "slide_count": 8,
+      "layouts": [
+        "cover",
+        "problem",
+        "solution",
+        "composed:hero_grid",
+        "data",
+        "comparison",
+        "timeline",
+        "end"
+      ],
+      "dimensions": {
+        "hierarchy": 8.5,
+        "readability": 9.4,
+        "consistency": 7.5,
+        "innovation": 6.5,
+        "scenario_fit": 6.5
+      },
+      "improvements": [
+        "页面较多时建议使用section布局划分段落"
+      ],
+      "duration_ms": 0
+    }
+  ]
+}
